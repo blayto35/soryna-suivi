@@ -1,0 +1,44 @@
+{
+  "name": "soryna-suivi",
+  "productName": "Soryna Suivi",
+  "version": "1.0.0",
+  "description": "Outil de coaching League of Legends : fiche de suivi par élève, courbe de progression, séances, exercices de la semaine et erreurs récurrentes.",
+  "main": "src/main.js",
+  "author": "Blayto",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/stats.test.js",
+    "dist": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.blayto.soryna-suivi",
+    "productName": "Soryna Suivi",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "SorynaSuivi-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "SorynaSuivi-Portable.exe"
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "repository": "https://github.com/blayto35/soryna-suivi"
+}
